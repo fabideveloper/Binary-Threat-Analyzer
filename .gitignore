@@ -1,0 +1,21 @@
+# Rust build output (tens of GB)
+/target/
+
+# Claude Code's private memory, scratch files and local settings for this project
+/.claude/
+
+# Tauri regenerates these schemas on every build
+/desktop/gen/schemas/
+
+# Editors and OS clutter
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+.Icon
+
+# Logs and crash dumps from local runs
+*.log
+*.dmp

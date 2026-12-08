@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BTA</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <header class="titlebar" data-tauri-drag-region>
+      <img class="logo" src="assets/icon.png" alt="" width="16" height="16" data-tauri-drag-region>
+      <span class="brand" data-tauri-drag-region>BTA</span>
+      <nav class="menubar" id="menubar" aria-label="Main menu"></nav>
+      <div class="drag" id="winTitle" data-tauri-drag-region></div>
+      <div class="win-controls" aria-label="Window controls">
+        <button type="button" class="win-btn" aria-label="Minimize" data-win="min"></button>
+        <button type="button" class="win-btn" aria-label="Maximize" data-win="max"></button>
+        <button type="button" class="win-btn win-close" aria-label="Close" data-win="close"></button>
+      </div>
+    </header>
+
+    <div class="toolbar-row" id="toolbar" role="toolbar" aria-label="Toolbar"></div>
+
+    <div class="workbench">
+      <aside class="dock nav" id="nav" aria-label="Navigator">
+        <div class="pane-head">
+          <span class="pane-title">Navigator</span>
+          <div class="pane-actions">
+            <button type="button" class="icon-btn sm" data-action="collapseNav" data-icon="collapse" title="Collapse all" aria-label="Collapse all"></button>
+            <button type="button" class="icon-btn sm" data-action="toggleNav" data-icon="x" title="Hide navigator (Ctrl+B)" aria-label="Hide navigator"></button>
+          </div>
+        </div>
+        <div class="nav-search">
+          <div class="search-row">
+            <label class="input-wrap"><span data-icon="filter"></span><input class="input" id="navFilter" type="search" placeholder="Filter, or try signedby:microsoft size>1gb" aria-label="Filter the navigator" aria-autocomplete="list" aria-controls="navSuggest" autocomplete="off" spellcheck="false"></label>
+            <button type="button" class="icon-btn sm" data-action="searchHelp" data-icon="info" title="How to search" aria-label="How to search"></button>
+          </div>
+          <div class="suggest" id="navSuggest" role="listbox" hidden></div>
+          <div class="search-hint" id="navHint" hidden></div>
+        </div>
+        <div class="nav-tree" id="navTree"></div>
+      </aside>
+      <div class="sash sash-v" id="sashLeft" role="separator" aria-orientation="vertical" aria-label="Resize navigator"></div>
+
+      <div class="center">
+        <main class="dock main-dock">
+          <div class="pane-head"><div class="view-tab" id="viewTab"></div></div>
+          <div class="page" id="page"></div>
+        </main>
+        <div class="sash sash-h" id="sashBottom" role="separator" aria-orientation="horizontal" aria-label="Resize activity log"></div>
+        <section class="dock drawer" id="drawer" aria-label="Activity log">
+          <div class="pane-head">
+            <div class="drawer-tabs" id="drawerTabs" role="tablist"></div>
+            <div class="pane-actions" id="drawerActions"></div>
+          </div>
+          <div class="drawer-body" id="drawerBody"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="statusbar" id="statusbar"></footer>
+  </div>
+
+  <div id="menuLayer"></div>
+  <div id="contextMenu" class="ctx" role="menu" hidden></div>
+  <div id="palette" class="palette-backdrop" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Search">
+      <input id="paletteInput" class="palette-input" type="text" placeholder="Search programs, drivers, users, files and commands…" autocomplete="off" spellcheck="false">
+      <div id="paletteList" class="palette-list" role="listbox"></div>
+    </div>
+  </div>
+  <div id="modal" class="modal-backdrop" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/query.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

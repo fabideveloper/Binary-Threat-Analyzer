@@ -1,0 +1,30 @@
+[package]
+name = "bta-desktop"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[[bin]]
+name = "BTA"
+path = "src/main.rs"
+
+[dependencies]
+bta-engine = { version = "0.1.0", path = "../engine" }
+bta-ipc = { version = "0.1.0", path = "../ipc" }
+bta-protocol = { version = "0.1.0", path = "../protocol" }
+goblin = "0.10.7"
+iced-x86 = { version = "1.22.0", default-features = false, features = ["std", "decoder", "intel"] }
+notify = "9.0.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11"
+sysinfo = "0.40.5"
+tauri = { version = "2", features = ["custom-protocol", "tray-icon"] }
+tauri-plugin-single-instance = "2"
+windows = { version = "0.101.0", features = ["UI_Notifications", "Data_Xml_Dom", "Foundation", "Win32_UI_Shell"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Dwm", "Win32_Storage_FileSystem", "Win32_System_ProcessStatus", "Win32_System_Services", "Win32_System_Threading", "Win32_Security", "Win32_Security_Authorization", "Win32_NetworkManagement_NetManagement", "Win32_System_SystemInformation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_RemoteDesktop", "Win32_Security_Cryptography", "Win32_UI_Shell", "Win32_System_Com"] }
+winreg = "0.56.0"
+
+[build-dependencies]
+tauri-build = "2"

@@ -1,0 +1,9 @@
+[package]
+name = "bta-cli"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+bta-engine = { version = "0.1.0", path = "../engine" }
