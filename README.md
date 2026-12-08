@@ -1,5 +1,7 @@
 # BTA: Binary Threat Analyzer
 
+[![Build](https://github.com/fabideveloper/Binary-Threat-Analyzer/actions/workflows/build.yml/badge.svg)](https://github.com/fabideveloper/Binary-Threat-Analyzer/actions/workflows/build.yml)
+
 An open-source antivirus for Windows, written in Rust. Its focus is ransomware: BTA hides bait files among your own, watches every program on the PC through Windows' own event tracing, and freezes a program the moment it attacks.
 
 > **Early development.** BTA runs next to Microsoft Defender, not instead of it. It starts in **developer mode**, where it only says what it would do and changes nothing on your PC.
